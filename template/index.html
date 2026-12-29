@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Iris Flower Prediction</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #d4fc79, #96e6a1);
+            text-align: center;
+            padding: 40px;
+        }
+
+        .container {
+            background: white;
+            max-width: 450px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            color: #26734d;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+        }
+
+        button {
+            width: 95%;
+            padding: 13px;
+            background: #269b63;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 17px;
+        }
+
+        button:hover {
+            background: #176b42;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e1f7e9;
+            color: #176b42;
+            border-radius: 8px;
+        }
+
+        .error {
+            margin-top: 20px;
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Iris Flower Prediction</h1>
+
+    <p>Enter flower measurements below</p>
+
+    <form action="/predict" method="post">
+
+        <input
+            type="number"
+            step="any"
+            name="sepal_length"
+            placeholder="Sepal Length (cm)"
+            value="{{ sepal_length if sepal_length is defined else '' }}"
+            required
+        >
+
+        <input
+            type="number"
+            step="any"
+            name="sepal_width"
+            placeholder="Sepal Width (cm)"
+            value="{{ sepal_width if sepal_width is defined else '' }}"
+            required
+        >
+
+        <input
+            type="number"
+            step="any"
+            name="petal_length"
+            placeholder="Petal Length (cm)"
+            value="{{ petal_length if petal_length is defined else '' }}"
+            required
+        >
+
+        <input
+            type="number"
+            step="any"
+            name="petal_width"
+            placeholder="Petal Width (cm)"
+            value="{{ petal_width if petal_width is defined else '' }}"
+            required
+        >
+
+        <button type="submit">Predict Flower</button>
+
+    </form>
+
+    {% if prediction %}
+    <div class="result">
+        <h2>Prediction Result</h2>
+        <h3>{{ prediction }}</h3>
+    </div>
+    {% endif %}
+
+    {% if error %}
+    <div class="error">
+        <h3>Error: {{ error }}</h3>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
+
